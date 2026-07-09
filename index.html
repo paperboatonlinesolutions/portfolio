@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abinaya — Paperboat Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0714;
+    --ink-2:#140F24;
+    --ink-3:#1D1633;
+    --paper:#F3EFFA;
+    --paper-dim:#B8AFCE;
+    --amber:#FFC857;
+    --teal:#22E5D6;
+    --violet:#9D6BFF;
+    --coral:#FF4FA3;
+    --line: rgba(243,239,250,0.10);
+    --glass: rgba(29,22,51,0.55);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(157,107,255,0.18), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 90% 0%, rgba(34,229,214,0.14), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 50% 100%, rgba(255,79,163,0.12), transparent 60%);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .blob{
+    position:fixed; border-radius:50%; filter:blur(100px); z-index:0; pointer-events:none;
+    opacity:0.45; mix-blend-mode:screen;
+  }
+  .blob-1{width:520px; height:520px; background:var(--teal); top:-120px; right:-140px; animation:drift1 22s ease-in-out infinite;}
+  .blob-2{width:460px; height:460px; background:var(--amber); bottom:-160px; left:-120px; animation:drift2 26s ease-in-out infinite;}
+  .blob-3{width:420px; height:420px; background:var(--violet); top:45%; left:60%; animation:drift3 30s ease-in-out infinite; opacity:0.35;}
+  .blob-4{width:380px; height:380px; background:var(--coral); top:70%; left:10%; animation:drift2 24s ease-in-out infinite reverse; opacity:0.3;}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-60px,60px) scale(1.15);}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(50px,-40px) scale(1.1);}}
+  @keyframes drift3{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-40px,-50px) scale(1.2);}}
+  header, .hero, section, footer{position:relative; z-index:1;}
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1);}
+  .reveal.in-view{opacity:1; transform:none;}
+  .reveal-delay-1{transition-delay:.1s;}
+  .reveal-delay-2{transition-delay:.2s;}
+  .reveal-delay-3{transition-delay:.3s;}
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--amber); color:var(--ink);}
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(10,7,20,0.6); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-size:17px; font-weight:600;}
+  .logo svg{width:26px; height:26px;}
+  .logo span{color:var(--amber);}
+  .navlinks{display:flex; gap:32px; font-size:14px; color:var(--paper-dim);}
+  .navlinks a{position:relative; padding-bottom:4px;}
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--amber); transition:width .3s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navlinks a:hover{color:var(--paper);}
+  .navcta{
+    border:1px solid var(--amber); color:var(--amber);
+    padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600;
+  }
+  .navcta:hover{background:var(--amber); color:var(--ink);}
+  .menu-btn{display:none; background:none; border:none; color:var(--paper); font-size:22px;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    position:relative; padding-top:72px;
+    background:
+      radial-gradient(ellipse 800px 500px at 80% 10%, rgba(63,193,176,0.10), transparent),
+      radial-gradient(ellipse 700px 500px at 10% 90%, rgba(232,163,61,0.08), transparent);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+    width:100%;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:20px; font-weight:600;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--teal);}
+  .hero h1{font-size:56px; line-height:1.05; margin-bottom:18px;}
+  .hero h1 em{
+    font-style:italic;
+    background:linear-gradient(100deg, var(--amber), var(--coral), var(--teal), var(--amber));
+    background-size:300% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{to{background-position:300% center;}}
+  .hero p.tag{
+    font-size:18px; color:var(--paper-dim); max-width:460px; margin-bottom:32px; line-height:1.6;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px;}
+  .btn{
+    padding:13px 26px; border-radius:100px; font-size:14px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
+    transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .btn-primary{background:linear-gradient(100deg, var(--amber), var(--coral)); color:var(--ink); position:relative; overflow:hidden;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(232,163,61,0.25);}
+  .btn-ghost{border:1px solid var(--line); color:var(--paper); background:transparent;}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-2px);}
+  .stack-row{display:flex; gap:28px; flex-wrap:wrap; color:var(--paper-dim); font-size:13px;}
+  .stack-row b{color:var(--paper); font-size:22px; font-family:'Fraunces',serif; display:block; font-weight:500;}
+
+  /* Paper boat signature illustration */
+  .boat-stage{position:relative; height:420px;}
+  .boat-parallax{position:absolute; top:38%; left:50%; width:260px; transition:transform .15s ease-out;}
+  .boat-svg{transform:translate(-50%,-50%); width:100%; animation:bob 4s ease-in-out infinite;}
+  @keyframes bob{
+    0%,100%{transform:translate(-50%,-50%) rotate(-2deg) translateY(0);}
+    50%{transform:translate(-50%,-50%) rotate(2deg) translateY(-14px);}
+  }
+  .ripple{position:absolute; left:50%; bottom:26%; transform:translateX(-50%); width:320px; height:60px;}
+  .ripple ellipse{stroke:var(--line); fill:none;}
+
+  /* CURSOR GLOW */
+  #cursor-glow{
+    position:fixed; width:420px; height:420px; border-radius:50%; pointer-events:none; z-index:2;
+    background:radial-gradient(circle, rgba(157,107,255,0.14), transparent 70%);
+    transform:translate(-50%,-50%); transition:opacity .3s; opacity:0;
+  }
+
+  /* MARQUEE */
+  .marquee{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:18px 0; overflow:hidden; white-space:nowrap; position:relative; z-index:1;
+    background:linear-gradient(90deg, rgba(157,107,255,0.06), rgba(34,229,214,0.06));
+  }
+  .marquee-track{display:inline-flex; gap:40px; animation:scrollLeft 22s linear infinite;}
+  .marquee-track span{
+    font-family:'Fraunces', serif; font-size:20px; color:var(--paper-dim);
+    display:inline-flex; align-items:center; gap:16px;
+  }
+  .marquee-track span i{width:6px; height:6px; border-radius:50%; background:var(--teal); display:inline-block;}
+  @keyframes scrollLeft{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  section{padding:110px 0;}
+  .sec-head{margin-bottom:56px; max-width:560px;}
+  .sec-num{font-size:13px; color:var(--teal); font-weight:600; letter-spacing:0.08em; margin-bottom:10px;}
+  .sec-head h2{font-size:36px;}
+  .sec-head p{color:var(--paper-dim); margin-top:14px; font-size:16px; line-height:1.6;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:60px; align-items:start;}
+  .about-card{
+    background:var(--glass); backdrop-filter:blur(16px); border:1px solid var(--line); border-radius:16px;
+    padding:28px; position:relative;
+    transition:box-shadow .4s ease, border-color .4s ease;
+  }
+  .about-card:hover{border-color:rgba(157,107,255,0.5); box-shadow:0 0 40px -8px rgba(157,107,255,0.35);}
+  .about-card::before{
+    content:''; position:absolute; top:0; right:0; width:0; height:0;
+    border-style:solid; border-width:0 24px 24px 0; border-color:transparent var(--ink) transparent transparent;
+  }
+  .about-card .role{font-size:13px; color:var(--amber); font-weight:600; margin-bottom:6px;}
+  .about-card h3{font-size:22px; margin-bottom:14px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .chip{
+    font-size:12px; padding:6px 12px; border-radius:100px; border:1px solid var(--line); color:var(--paper-dim);
+  }
+  .about-text p{color:var(--paper-dim); font-size:16px; line-height:1.75; margin-bottom:18px;}
+  .about-text strong{color:var(--paper); font-weight:600;}
+  .avail{
+    display:inline-flex; align-items:center; gap:8px; margin-top:8px;
+    font-size:13px; color:var(--teal); font-weight:600;
+  }
+  .avail .pulse{width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 0 rgba(63,193,176,0.6); animation:pulse 2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(63,193,176,0.55);}
+    70%{box-shadow:0 0 0 10px rgba(63,193,176,0);}
+    100%{box-shadow:0 0 0 0 rgba(63,193,176,0);}
+  }
+
+  /* SERVICES */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .service-card{
+    background:var(--glass); backdrop-filter:blur(16px); border:1px solid var(--line); border-radius:16px; padding:28px;
+    transition:transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .service-card:hover{transform:translateY(-8px); border-color:var(--accent, var(--amber)); box-shadow:0 16px 32px -12px var(--accent, var(--amber));}
+  .service-card .icn{
+    width:44px; height:44px; border-radius:12px; background:var(--ink-3);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+    transition:transform .3s;
+  }
+  .service-card:hover .icn{transform:scale(1.1) rotate(-6deg);}
+  .service-card h3{font-size:19px; margin-bottom:8px;}
+  .service-card p{color:var(--paper-dim); font-size:14px; line-height:1.6;}
+
+  /* PROJECTS CAROUSEL */
+  .carousel{position:relative;}
+  .carousel-track-wrap{overflow:hidden; border-radius:18px;}
+  .carousel-track{display:flex; transition:transform .6s cubic-bezier(.65,0,.35,1);}
+  .slide{
+    min-width:100%; display:grid; grid-template-columns:1.1fr 0.9fr;
+    background:var(--glass); backdrop-filter:blur(16px); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+  }
+  .slide .img-side{position:relative; min-height:340px; background:var(--ink-3);}
+  .slide .img-side img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  .slide .img-side .fold{
+    position:absolute; top:0; right:0; width:0; height:0;
+    border-style:solid; border-width:0 34px 34px 0; border-color:transparent var(--paper) transparent transparent;
+    opacity:0.9;
+  }
+  .slide .info-side{padding:38px; display:flex; flex-direction:column; justify-content:center;}
+  .slide .p-index{font-size:13px; color:var(--teal); font-weight:600; margin-bottom:10px;}
+  .slide h3{font-size:25px; margin-bottom:12px;}
+  .slide p.desc{color:var(--paper-dim); font-size:15px; line-height:1.7; margin-bottom:20px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;}
+  .tag-row span{font-size:12px; padding:5px 11px; border-radius:100px; background:var(--ink-3); color:var(--paper-dim);}
+  .slide-link{display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--amber);}
+
+  .carousel-nav{display:flex; align-items:center; justify-content:space-between; margin-top:22px;}
+  .dots{display:flex; gap:8px;}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--line); cursor:pointer; transition:.25s;}
+  .dot.active{background:var(--amber); width:22px; border-radius:100px;}
+  .arrows{display:flex; gap:10px;}
+  .arrow-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+    background:transparent; color:var(--paper); cursor:pointer; font-size:16px;
+  }
+  .arrow-btn:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* CONTACT */
+  .contact-card{
+    background:var(--glass); backdrop-filter:blur(20px); border:1px solid var(--line); border-radius:20px;
+    padding:56px; display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;
+    position:relative; overflow:hidden;
+    transition:box-shadow .4s ease;
+  }
+  .contact-card:hover{box-shadow:0 0 60px -10px rgba(34,229,214,0.3);}
+  .contact-card h2{font-size:32px; margin-bottom:14px;}
+  .contact-card p{color:var(--paper-dim); font-size:15px; line-height:1.7; margin-bottom:22px;}
+  .contact-links{display:flex; flex-direction:column; gap:14px;}
+  .contact-links a{display:flex; align-items:center; gap:12px; font-size:15px; color:var(--paper);}
+  .contact-links .ic{
+    width:36px; height:36px; border-radius:10px; background:var(--ink-3);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  form{display:flex; flex-direction:column; gap:14px;}
+  input, textarea{
+    background:var(--ink-3); border:1px solid var(--line); border-radius:10px;
+    padding:13px 16px; color:var(--paper); font-family:'Inter',sans-serif; font-size:14px;
+  }
+  input:focus, textarea:focus{outline:none; border-color:var(--amber);}
+  textarea{resize:vertical; min-height:100px;}
+  form .btn-primary{align-self:flex-start; margin-top:6px;}
+
+  footer{
+    padding:36px 0; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    color:var(--paper-dim); font-size:13px;
+  }
+  footer .socials{display:flex; gap:16px;}
+  footer a:hover{color:var(--paper);}
+
+  @media (max-width:860px){
+    .hero-grid, .about-grid, .contact-card{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .slide{grid-template-columns:1fr;}
+    .slide .img-side{min-height:220px;}
+    .navlinks{display:none;}
+    .hero h1{font-size:38px;}
+    .boat-stage{height:220px;}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+    .contact-card{padding:30px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="blob blob-4"></div>
+<div id="cursor-glow"></div>
+
+
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 15L12 4L21 15H3Z" stroke="#E8A33D" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M2 15H22L19 20H5L2 15Z" fill="#E8A33D"/>
+      </svg>
+      Paperboat<span>.</span>
+    </div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="navcta">Hire me</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Open for freelance work</div>
+      <h1>Abinaya builds<br>web & app products<br>that <em>sail smooth.</em></h1>
+      <p class="tag">Software developer by day, freelance web & app builder for founders and small teams who need something shipped — clean code, thoughtful UI, on time.</p>
+      <div class="hero-ctas">
+        <a href="#work" class="btn btn-primary">See my work →</a>
+        <a href="#contact" class="btn btn-ghost">Start a project</a>
+      </div>
+      <div class="stack-row">
+        <div><b>15+</b>Projects shipped</div>
+        <div><b>2+ yrs</b>Dev experience</div>
+        <div><b>3</b>Core skills</div>
+      </div>
+    </div>
+    <div class="boat-stage">
+      <div class="boat-parallax">
+        <svg class="boat-svg" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 90 L100 15 L160 90 Z" fill="#F3EFFA" opacity="0.95"/>
+          <path d="M100 15 L100 90 L145 90 Z" fill="#22E5D6" opacity="0.85"/>
+          <path d="M20 100 L180 100 L155 135 L45 135 Z" fill="#1D1633" stroke="#FFC857" stroke-width="2"/>
+          <path d="M100 100 L100 135" stroke="#0A0714" stroke-width="1"/>
+        </svg>
+      </div>
+      <svg class="ripple" viewBox="0 0 320 60">
+        <ellipse cx="160" cy="20" rx="140" ry="10"/>
+        <ellipse cx="160" cy="36" rx="100" ry="7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span><i></i>Web Development</span>
+    <span><i></i>App Development</span>
+    <span><i></i>UI / UX Design</span>
+    <span><i></i>Freelance Ready</span>
+    <span><i></i>Paperboat Solutions</span>
+    <span><i></i>Web Development</span>
+    <span><i></i>App Development</span>
+    <span><i></i>UI / UX Design</span>
+    <span><i></i>Freelance Ready</span>
+    <span><i></i>Paperboat Solutions</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-card reveal">
+      <div class="role">Currently</div>
+      <h3>Software Developer</h3>
+      <p style="color:var(--paper-dim); font-size:14px; line-height:1.6;">Building & shipping production software day-to-day, taking on freelance web and app projects on the side.</p>
+      <div class="avail"><span class="pulse"></span> Available for freelance</div>
+      <div class="chip-row">
+        <span class="chip">React</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">Android</span>
+        <span class="chip">Figma</span>
+        <span class="chip">REST APIs</span>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-1">
+      <div class="sec-num">01 — About</div>
+      <h2 style="font-size:30px; margin-bottom:18px;">Hi, I'm Abinaya —<br>I run Paperboat Solutions.</h2>
+      <p>I design and build <strong>websites and apps</strong> end to end — from the first wireframe to the deployed product. Every project starts small and simple, like folding a paper boat, then takes shape into something that actually works for real users.</p>
+      <p>Outside my day job as a software developer, I take on <strong>freelance web and app development</strong> for founders, small businesses, and teams who want clean design paired with solid engineering — not just one or the other.</p>
+      <p>If you have an idea that needs to go from sketch to shipped, that's exactly the kind of project I like taking on.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">02 — What I do</div>
+      <h2>Three things, done properly</h2>
+      <p>Rather than spreading thin, I focus on the stack that takes an idea all the way to a real product.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" style="--accent:rgba(232,163,61,0.35)">
+        <div class="icn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 5l-2 14" stroke="#E8A33D" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Web development</h3>
+        <p>Responsive, fast websites and web apps built with React and modern back-ends — from landing pages to full dashboards.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1" style="--accent:rgba(63,193,176,0.35)">
+        <div class="icn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2" stroke="#3FC1B0" stroke-width="1.6"/><path d="M11 19h2" stroke="#3FC1B0" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>App development</h3>
+        <p>Android and cross-platform apps that feel native — clean navigation, smooth performance, real-device tested.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2" style="--accent:rgba(155,135,245,0.35)">
+        <div class="icn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#9B87F5" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="#9B87F5" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>UI/UX design</h3>
+        <p>Wireframes to polished interfaces in Figma, handed off as pixel-accurate code — no gap between design and build.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">03 — Selected work</div>
+      <h2>Six projects, one boat</h2>
+      <p>A mix of client and personal builds. Auto-plays every few seconds — or use the arrows.</p>
+    </div>
+    <div class="carousel reveal" id="carousel">
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="track">
+
+          <div class="slide">
+            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-1/640/480" alt="Project one screenshot"><div class="fold"></div></div>
+            <div class="info-side">
+              <div class="p-index">01 / 06</div>
+              <h3>Project name one</h3>
+              <p class="desc">Replace this with a real one-paragraph summary — what the client needed, what you built, and the result.</p>
+              <div class="tag-row"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+              <a href="#" class="slide-link">View live →</a>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-2/640/480" alt="Project two screenshot"><div class="fold"></div></div>
+            <div class="info-side">
+              <div class="p-index">02 / 06</div>
+              <h3>Project name two</h3>
+              <p class="desc">Swap this description for the real project — the problem, your approach, and any measurable outcome.</p>
+              <div class="tag-row"><span>Android</span><span>Kotlin</span><span>Firebase</span></div>
+              <a href="#" class="slide-link">View live →</a>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-3/640/480" alt="Project three screenshot"><div class="fold"></div></div>
+            <div class="info-side">
+              <div class="p-index">03 / 06</div>
+              <h3>Project name three</h3>
+              <p class="desc">Describe the client, the stack, and one specific detail that shows your thinking, not just the tech list.</p>
+              <div class="tag-row"><span>Figma</span><span>React</span><span>Tailwind</span></div>
+              <a href="#" class="slide-link">View live →</a>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-4/640/480" alt="Project four screenshot"><div class="fold"></div></div>
+            <div class="info-side">
+              <div class="p-index">04 / 06</div>
+              <h3>Project name four</h3>
+              <p class="desc">This slot is ready for your fourth project — image, name, description and tags update the same way.</p>
+              <div class="tag-row"><span>Flutter</span><span>REST API</span></div>
+              <a href="#" class="slide-link">View live →</a>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-5/640/480" alt="Project five screenshot"><div class="fold"></div></div>
+            <div class="info-side">
+              <div class="p-index">05 / 06</div>
+              <h3>Project name five</h3>
+              <p class="desc">Fifth project slot — great place for a personal or open-source build that shows range beyond client work.</p>
+              <div class="tag-row"><span>Next.js</span><span>PostgreSQL</span></div>
+              <a href="#" class="slide-link">View live →</a>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-6/640/480" alt="Project six screenshot"><div class="fold"></div></div>
+            <div class="info-side">
+              <div class="p-index">06 / 06</div>
+              <h3>Project name six</h3>
+              <p class="desc">Last slot — close the section with your strongest or most recent work.</p>
+              <div class="tag-row"><span>React Native</span><span>Express</span></div>
+              <a href="#" class="slide-link">View live →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="carousel-nav">
+        <div class="dots" id="dots"></div>
+        <div class="arrows">
+          <button class="arrow-btn" id="prevBtn" aria-label="Previous project">‹</button>
+          <button class="arrow-btn" id="nextBtn" aria-label="Next project">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <div class="sec-num">04 — Get in touch</div>
+        <h2>Have a project in mind?</h2>
+        <p>Tell me what you're building. I usually reply within a day, whether it's a quick website or a full app build.</p>
+        <div class="contact-links">
+          <a href="mailto:hello@paperboatsolutions.com"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3z" stroke="#E8A33D" stroke-width="1.5"/><path d="M3 7l9 6 9-6" stroke="#E8A33D" stroke-width="1.5"/></svg></span>hello@paperboatsolutions.com</a>
+          <a href="#"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17 2H7a2 2 0 00-2 2v16l7-3 7 3V4a2 2 0 00-2-2z" stroke="#3FC1B0" stroke-width="1.5"/></svg></span>LinkedIn — add your link</a>
+          <a href="#"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 19c-4 1.5-4-1-6 0M15 21v-3.5c0-1 .3-1.7 1-2.2-3.3-.4-6.5-1.6-6.5-7A5.4 5.4 0 0111 5.3a5 5 0 013 0 5.4 5.4 0 011.5 3.5c0 5.4-3.2 6.6-6.5 7 .7.6 1 1.6 1 2.7V21" stroke="#3FC1B0" stroke-width="1.4"/></svg></span>GitHub — add your link</a>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Demo form — connect this to Formspree, EmailJS, or your own backend to receive messages.');">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="you@company.com" required>
+        <textarea placeholder="Tell me about your project"></textarea>
+        <button type="submit" class="btn btn-primary">Send message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>© <span id="year"></span> Paperboat Solutions. Built by Abinaya.</div>
+  <div class="socials">
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+    <a href="mailto:hello@paperboatsolutions.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const track = document.getElementById('track');
+  const slides = track.querySelectorAll('.slide');
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let index = 0;
+  let timer;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+  const dots = dotsWrap.querySelectorAll('.dot');
+
+  function render(){
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+  }
+  function goTo(i){
+    index = (i + slides.length) % slides.length;
+    render();
+    restart();
+  }
+  function next(){ goTo(index + 1); }
+  function prev(){ goTo(index - 1); }
+
+  function restart(){
+    clearInterval(timer);
+    timer = setInterval(next, 4000);
+  }
+
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+
+  const carousel = document.getElementById('carousel');
+  carousel.addEventListener('mouseenter', () => clearInterval(timer));
+  carousel.addEventListener('mouseleave', restart);
+
+  render();
+  restart();
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  // Cursor glow
+  const glow = document.getElementById('cursor-glow');
+  window.addEventListener('mousemove', (e) => {
+    glow.style.opacity = '1';
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+  window.addEventListener('mouseleave', () => glow.style.opacity = '0');
+
+  // Hero parallax on the paper boat
+  const boatWrap = document.querySelector('.boat-parallax');
+  const heroEl = document.querySelector('.hero');
+  if(boatWrap && heroEl){
+    heroEl.addEventListener('mousemove', (e) => {
+      const r = heroEl.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      boatWrap.style.transform = `translate(${px * 28}px, ${py * 20}px)`;
+    });
+    heroEl.addEventListener('mouseleave', () => { boatWrap.style.transform = 'translate(0,0)'; });
+  }
+
+  // Magnetic buttons
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.35}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+</script>
+
+</body>
+</html>
