@@ -226,8 +226,8 @@
     min-width:100%; display:grid; grid-template-columns:1.1fr 0.9fr;
     background:var(--glass); backdrop-filter:blur(16px); border:1px solid var(--line); border-radius:18px; overflow:hidden;
   }
-  .slide .img-side{position:relative; min-height:340px; background:var(--ink-3);}
-  .slide .img-side img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  .slide .img-side{position:relative; min-height:30px; background:var(--ink-3);}
+  .slide .img-side img{width:100%; height:100%;  position:absolute; inset:0;}
   .slide .img-side .fold{
     position:absolute; top:0; right:0; width:0; height:0;
     border-style:solid; border-width:0 34px 34px 0; border-color:transparent var(--paper) transparent transparent;
@@ -365,12 +365,10 @@
   <div class="marquee-track">
     <span><i></i>Web Development</span>
     <span><i></i>App Development</span>
-    <span><i></i>UI / UX Design</span>
     <span><i></i>Freelance Ready</span>
     <span><i></i>Paperboat Solutions</span>
     <span><i></i>Web Development</span>
     <span><i></i>App Development</span>
-    <span><i></i>UI / UX Design</span>
     <span><i></i>Freelance Ready</span>
     <span><i></i>Paperboat Solutions</span>
   </div>
@@ -419,11 +417,11 @@
         <h3>App development</h3>
         <p>Android and cross-platform apps that feel native — clean navigation, smooth performance, real-device tested.</p>
       </div>
-      <div class="service-card reveal reveal-delay-2" style="--accent:rgba(155,135,245,0.35)">
+      <!-- <div class="service-card reveal reveal-delay-2" style="--accent:rgba(155,135,245,0.35)">
         <div class="icn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#9B87F5" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="#9B87F5" stroke-width="1.6" stroke-linecap="round"/></svg></div>
         <h3>UI/UX design</h3>
         <p>Wireframes to polished interfaces in Figma, handed off as pixel-accurate code — no gap between design and build.</p>
-      </div>
+      </div> -->
     </div>
   </div>
 </section>
@@ -440,45 +438,46 @@
         <div class="carousel-track" id="track">
 
           <div class="slide">
-            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-1/640/480" alt="Project one screenshot"><div class="fold"></div></div>
+            <div class="img-side"><img src='./public/images/vegetables.png' alt="Project one screenshot"><div class="fold"></div></div>
             <div class="info-side">
               <div class="p-index">01 / 06</div>
-              <h3>Project name one</h3>
-              <p class="desc">Replace this with a real one-paragraph summary — what the client needed, what you built, and the result.</p>
+              <h3>FarmFresh – Organic Vegetables Landing Page</h3>
+              <p class="desc">A modern and responsive organic vegetables website designed to connect farms directly with customers. The landing page features a vibrant hero banner, product categories, featured vegetables, customer testimonials, farm journey, and an engaging call-to-action section. Built with a clean green color palette to reflect freshness, trust, and healthy living.</p>
               <div class="tag-row"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
               <a href="#" class="slide-link">View live →</a>
             </div>
           </div>
 
           <div class="slide">
-            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-2/640/480" alt="Project two screenshot"><div class="fold"></div></div>
+            <div class="img-side"><img src='./public/images/bakery.png' alt="Project two screenshot"><div class="fold"></div></div>
             <div class="info-side">
               <div class="p-index">02 / 06</div>
-              <h3>Project name two</h3>
-              <p class="desc">Swap this description for the real project — the problem, your approach, and any measurable outcome.</p>
-              <div class="tag-row"><span>Android</span><span>Kotlin</span><span>Firebase</span></div>
+              <h3>Sweet Crumbs – Artisan Bakery Landing Page</h3>
+              <p class="desc">Elegant bakery landing page featuring artisan breads, pastries, and online ordering.</p>
+              <div class="tag-row"><span>React</span><span>React Js</span><span>Node js</span></div>
               <a href="#" class="slide-link">View live →</a>
             </div>
           </div>
 
           <div class="slide">
-            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-3/640/480" alt="Project three screenshot"><div class="fold"></div></div>
+            <div class="img-side"><img src='./public/images/kodai.png' alt="Project three screenshot"><div class="fold"></div></div>
             <div class="info-side">
               <div class="p-index">03 / 06</div>
-              <h3>Project name three</h3>
-              <p class="desc">Describe the client, the stack, and one specific detail that shows your thinking, not just the tech list.</p>
-              <div class="tag-row"><span>Figma</span><span>React</span><span>Tailwind</span></div>
+              <h3>Discover the Beauty of Kodaikanal</h3>
+              <p class="desc">
+              Experience the breathtaking beauty of Kodaikanal with our carefully planned tour packages. Explore misty hills, serene lakes, scenic viewpoints, waterfalls, and lush forests while enjoying comfortable transportation and expert local guidance. Whether it's a family vacation, honeymoon, or weekend getaway, we make every journey memorable..</p>
+              <div class="tag-row"><span>React Js</span><span>Node js</span><span>Tailwind</span></div>
               <a href="#" class="slide-link">View live →</a>
             </div>
           </div>
 
           <div class="slide">
-            <div class="img-side"><img src="https://picsum.photos/seed/paperboat-proj-4/640/480" alt="Project four screenshot"><div class="fold"></div></div>
+            <div class="img-side"><img src="./public/images/travels.png" alt="Project four screenshot"><div class="fold"></div></div>
             <div class="info-side">
               <div class="p-index">04 / 06</div>
-              <h3>Project name four</h3>
-              <p class="desc">This slot is ready for your fourth project — image, name, description and tags update the same way.</p>
-              <div class="tag-row"><span>Flutter</span><span>REST API</span></div>
+              <h3>Explore Amazing Destinations Around the Globe</h3>
+              <p class="desc">Browse our handpicked collection of world-famous destinations featuring stunning landscapes, vibrant cultures, iconic attractions, and hidden gems. Whether you're looking for adventure, relaxation, or luxury, your perfect destination awaits.</p>
+              <div class="tag-row"><span>React js</span><span>REST API</span></div>
               <a href="#" class="slide-link">View live →</a>
             </div>
           </div>
